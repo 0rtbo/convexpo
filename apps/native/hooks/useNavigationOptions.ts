@@ -1,4 +1,4 @@
-import type { NativeStackNavigationOptions } from "@react-navigation/native-stack";
+import type { NativeStackNavigationOptions } from "expo-router/native-stack";
 import { useMemo } from "react";
 import { Platform } from "react-native";
 import { useThemeColor } from "@/hooks/useThemeColor";

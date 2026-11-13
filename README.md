@@ -18,18 +18,16 @@ This project was bootstrapped with **[Better-T-Stack](https://github.com/AmanVar
 >  --examples none
 > ```
 
-
-
 ## Tech Stack
 
-* **TypeScript** — static typing for safety and DX
-* **[React Native (Expo)](https://expo.dev/)** — SDK 55
-* **[Tailwind (NativeWind)](https://www.nativewind.dev/)** — Tailwind for React Native
-* **[Hero UI Native](https://heroui.com/docs/native)** — modern React Native UI library 🚧 *RC*
-* **[Convex](https://docs.convex.dev/)** — reactive backend-as-a-service
-* **[Better Auth](https://convex-better-auth.netlify.app/)** — auth primitives on Convex
-* **[Biome](https://biomejs.dev/)** — fast formatting and linting
-* **[Turborepo](https://turbo.build/repo/docs)** — monorepo build system
+- **TypeScript** — static typing for safety and DX
+- **[React Native (Expo)](https://expo.dev/)** — SDK 58 (React Native 0.88, React 19.3)
+- **[Tailwind (Uniwind)](https://docs.uniwind.dev/)** — Tailwind v4 for React Native
+- **[Hero UI Native](https://heroui.com/docs/native)** — modern React Native UI library (v1)
+- **[Convex](https://docs.convex.dev/)** — reactive backend-as-a-service
+- **[Better Auth](https://convex-better-auth.netlify.app/)** — auth primitives on Convex
+- **[Biome](https://biomejs.dev/)** — fast formatting and linting
+- **[Turborepo](https://turbo.build/repo/docs)** — monorepo build system
 
 ## Project Structure
 
@@ -69,18 +67,18 @@ Deep-link backend configuration is handled later when you enable auth redirects.
 
 ## Authentication Providers
 
-
 This starter includes multiple authentication methods using Convex + Better Auth:
-
 
 - **Convex Account** — required for all forms of authentication
 - **Email & Password** — requires Resend + custom domain setup
 - **Google OAuth** — requires Google Cloud Console project
 
 - **Apple OAuth** — requires Apple Developer account
-	- ⚠️ Note: Apple Auth cannot be tested in Expo Go. Use a Development Build with EAS.
+  - ⚠️ Note: Apple Auth cannot be tested in Expo Go. Use a Development Build with EAS.
 
 ## Running the Example Project
+
+**Requirements:** Bun 1.4+, Node 22.13+ or 24.3+ (even-numbered releases only), and Xcode 26.4+ for iOS builds.
 
 1. **Clone or fork** this repo.
 
@@ -95,15 +93,17 @@ This starter includes multiple authentication methods using Convex + Better Auth
    ```bash
    bun dev
    ```
+
    In the **native#dev** terminal pane you should see Metro start successfully:
 
-    ```
+   ```
    Metro waiting on ...
    ```
-    > You do not need to copy an Expo Go URL for backend env setup.
+
+   > You do not need to copy an Expo Go URL for backend env setup.
 
 4. Configure Convex Backend
-In the **@app/backend** terminal pane, the Convex wizard will prompt:
+   In the **@app/backend** terminal pane, the Convex wizard will prompt:
 
    ```
    What would you like to configure (use arrow keys)
@@ -111,61 +111,61 @@ In the **@app/backend** terminal pane, the Convex wizard will prompt:
      choose an existing project
    ```
 
-    a. Choose **create a new project**.
+   a. Choose **create a new project**.
 
-    b. **Name** it (anything).
+   b. **Name** it (anything).
 
-    c. Select **cloud development**.
+   c. Select **cloud development**.
 
-     A temporary error will appear while routes initialize. Check `packages/backend/.env.local` — you should now see `CONVEX_DEPLOYMENT` and `CONVEX_URL` populated.
+   A temporary error will appear while routes initialize. Check `packages/backend/.env.local` — you should now see `CONVEX_DEPLOYMENT` and `CONVEX_URL` populated.
 
-    **Stop the dev servers** (Ctrl + C) now that Convex credentials exist.
-
+   **Stop the dev servers** (Ctrl + C) now that Convex credentials exist.
 
 5. **Set Backend Environment Variables**
 
-    `cd` into **`packages/backend`**.
+   `cd` into **`packages/backend`**.
 
+   Generate and set the authentication secret:
 
-    Generate and set the authentication secret:
-    ```bash
-    npx convex env set BETTER_AUTH_SECRET=$(openssl rand -base64 32)
-      ```
-    Set your native app URL for deep linking when you configure OAuth redirects.
-    ```bash
-    # Use the same scheme from apps/native/app.json (example: "myapp")
-    npx convex env set NATIVE_APP_URL=myapp://
-    ```
+   ```bash
+   npx convex env set BETTER_AUTH_SECRET=$(openssl rand -base64 32)
+   ```
 
+   Set your native app URL for deep linking when you configure OAuth redirects.
 
+   ```bash
+   # Use the same scheme from apps/native/app.json (example: "myapp")
+   npx convex env set NATIVE_APP_URL=myapp://
+   ```
 
 6. **Set Frontend Environment Varibles**
 
-    Create `apps/native/.env.development`:
+   Create `apps/native/.env.development`:
 
-    In `packages/backend/.env.local`, locate **`CONVEX_URL`**. It should look like:
+   In `packages/backend/.env.local`, locate **`CONVEX_URL`**. It should look like:
 
-    ```ini
-    CONVEX_URL=https://xxxx-xxx-xxx.convex.cloud
-    ```
+   ```ini
+   CONVEX_URL=https://xxxx-xxx-xxx.convex.cloud
+   ```
 
-    now add to .env.development the following
+   now add to .env.development the following
 
+   ```ini
+   # Copy from CONVEX_URL in packages/backend/.env.local
+   EXPO_PUBLIC_CONVEX_URL=https://xxxx-xxx-xxx.convex.cloud
 
-    ```ini
-    # Copy from CONVEX_URL in packages/backend/.env.local
-    EXPO_PUBLIC_CONVEX_URL=https://xxxx-xxx-xxx.convex.cloud
+   # Same as above but with .site instead of .cloud
+   EXPO_PUBLIC_CONVEX_SITE_URL=https://xxxx-xxx-xxx.convex.site
+   ```
 
-    # Same as above but with .site instead of .cloud
-    EXPO_PUBLIC_CONVEX_SITE_URL=https://xxxx-xxx-xxx.convex.site
-    ```
-    >  **More information about `.cloud` and `.site`**
-    > - Find in Convex dashboard: Project → Settings → URL & deployment keys → Show development credentials
-    > - The Deployment URL format: `https://xxxx-xxx-xxx.convex.cloud`
-    > - For HTTP Actions, use the same prefix For HTTP Actions, replace .cloud with .site: `https://xxxx-xxx-xxx.convex.site`
-
+   > **More information about `.cloud` and `.site`**
+   >
+   > - Find in Convex dashboard: Project → Settings → URL & deployment keys → Show development credentials
+   > - The Deployment URL format: `https://xxxx-xxx-xxx.convex.cloud`
+   > - For HTTP Actions, use the same prefix For HTTP Actions, replace .cloud with .site: `https://xxxx-xxx-xxx.convex.site`
 
 ## Choose authentication method
+
 - **Google OAuth**
 - **Apple OAuth**
 - **Email & Password**
@@ -176,41 +176,40 @@ In the **@app/backend** terminal pane, the Convex wizard will prompt:
 
 ### Prerequisites
 
-* [Google Cloud Console](https://console.cloud.google.com/enable-mfa?redirectTo=%2Fwelcome%3Fproject%3Dradiant-galaxy-466314-n6&project=radiant-galaxy-466314-n6) Account + project
-
-
-
+- [Google Cloud Console](https://console.cloud.google.com/enable-mfa?redirectTo=%2Fwelcome%3Fproject%3Dradiant-galaxy-466314-n6&project=radiant-galaxy-466314-n6) Account + project
 
 ### Google Cloud Console Setup
 
 Create OAuth 2.0 Credential in Google
 
-  1. search google auth platform
+1. search google auth platform
 
-  2. press `Clients`
+2. press `Clients`
 
-  3. Create Client
+3. Create Client
 
-  4. Application Type `web`
+4. Application Type `web`
 
-  5. name it
+5. name it
 
-  6. **Add URI** to Authorized redirect Uri's
+6. **Add URI** to Authorized redirect Uri's
 
-  ```
-  # For development
-  https://xxxx-xxx-xxx.convex.site/api/auth/callback/google
+```
+# For development
+https://xxxx-xxx-xxx.convex.site/api/auth/callback/google
 
-  # For production
-  https://your-prod-deployment.convex.site/api/auth/callback/google
-  ```
-  > Replace xxxx-xxx-xxx with your Convex deployment URL (use .site not .cloud)
+# For production
+https://your-prod-deployment.convex.site/api/auth/callback/google
+```
 
-  7. **Save Credentials**- you'll get a **Client ID** and **Client Secret**
+> Replace xxxx-xxx-xxx with your Convex deployment URL (use .site not .cloud)
+
+7. **Save Credentials**- you'll get a **Client ID** and **Client Secret**
 
 ### Backend Setup
 
 cd `packages/backend` & for the newly generated secrets run
+
 ```
 npx convex env set GOOGLE_CLIENT_SECRET <key>
 npx convex env set GOOGLE_CLIENT_ID <key>
@@ -231,20 +230,23 @@ In `packages/backend/convex/auth.ts`, uncomment the Google env constants and pro
 ```
 
 Expo usage lives in:
+
 ```
 apps/native/lib/oauth/useGoogleAuth.ts
 apps/native/app/(root)/(auth)/landing.tsx
 ```
 
 now done => `bun dev` from root => will take a moment for index creation if first run
+
 ## Email & Password
 
 ### Prerequisites
 
-* A **Resend** account & API key (for transactional emails)
-* A **verified domain** in Resend (required for authentication emails)
+- A **Resend** account & API key (for transactional emails)
+- A **verified domain** in Resend (required for authentication emails)
 
 **a) Resend Setup (Domain + API Key)**
+
 > **⚠️ IMPORTANT:** Authentication emails require a verified domain in Resend. You cannot use test mode with just an API key for auth flows. The sender email must match your verified domain.
 
 **First, verify your domain in Resend:**
@@ -256,20 +258,21 @@ now done => `bun dev` from root => will take a moment for index creation if firs
 
 **Then, create an API key:**
 
-* Go to **Dashboard → API Keys → Create**
+- Go to **Dashboard → API Keys → Create**
 
-  * Name: any
-  * Permissions: **Full access**
-  * Domain: select your verified domain
-* Set it in Convex:
+  - Name: any
+  - Permissions: **Full access**
+  - Domain: select your verified domain
 
-    cd into `packages/backend`
+- Set it in Convex:
+
+  cd into `packages/backend`
 
   ```bash
   npx convex env set RESEND_API_KEY=...
   ```
 
-* **Finally, update the sender email:**
+- **Finally, update the sender email:**
 
   ```bash
   npx convex env set RESEND_AUTH_EMAIL=auth@yourdomain.com
@@ -278,17 +281,18 @@ now done => `bun dev` from root => will take a moment for index creation if firs
   In `packages/backend/convex/auth.ts`, uncomment `sendResetPassword` in the `emailAndPassword` block if you want reset emails:
 
 ```ts
-	// emailAndPassword: {
-	// 	enabled: true,
-	// 	requireEmailVerification: false,
-	// 	sendResetPassword: async ({ user, url }) => {
-	// 		await sendResetPassword(requireActionCtx(ctx), {
-	// 			to: user.email,
-	// 			url,
-	// 		});
-	// 	},
-	// },
+// emailAndPassword: {
+// 	enabled: true,
+// 	requireEmailVerification: false,
+// 	sendResetPassword: async ({ user, url }) => {
+// 		await sendResetPassword(requireActionCtx(ctx), {
+// 			to: user.email,
+// 			url,
+// 		});
+// 	},
+// },
 ```
+
 now done => `bun dev` from root => will take a moment for index creation if first run
 
 ## Apple Login
@@ -297,8 +301,8 @@ If you want Apple Sign-In with Better Auth, see: [Better Auth Apple Docs](https:
 
 ### Prerequisites
 
-* A **Dev Build** use expo EAS
-* A **Apple Developer Account**
+- A **Dev Build** use expo EAS
+- A **Apple Developer Account**
 
 create a EAS Build it should ask you to provision ... this and that and to setup to your apple account. Then Once this is up. you go to the following
 
@@ -309,6 +313,7 @@ In `packages/backend/convex/auth.ts`, uncomment the Apple env constant and provi
 set the name of com from identifiers to the appBundleIdentifier
 
 cd `packages/backend` & for the newly generated secrets run
+
 ```
 npx convex env set APPLE_APP_BUNDLE_IDENTIFIER <key>
 ```
@@ -326,9 +331,11 @@ npx convex env set APPLE_APP_BUNDLE_IDENTIFIER <key>
 ```
 
 Expo usage lives in:
+
 ```
 apps/native/lib/oauth/useAppleAuth.ts
 ```
+
 now done => `bun dev` from root => will take a moment for index creation if first run
 
 ---

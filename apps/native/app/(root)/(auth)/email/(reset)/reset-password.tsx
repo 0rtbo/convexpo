@@ -55,7 +55,7 @@ export default function ResetPasswordRoute() {
 			<View className="flex-1">
 				<View className="flex-1 justify-center px-6">
 					<View className="mb-8">
-						<Text className="mb-4 font-bold text-2xl text-foreground">
+						<Text className="text-foreground mb-4 text-2xl font-bold">
 							Invalid Link
 						</Text>
 						<Text className="text-muted">

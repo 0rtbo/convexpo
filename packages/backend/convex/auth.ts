@@ -17,6 +17,9 @@ export const authComponent = createClient<DataModel>(components.betterAuth);
 
 function createAuth(ctx: GenericCtx<DataModel>) {
 	return betterAuth({
+		// Required by @convex-dev/better-auth >= 0.10 when using crossDomain / Expo Web.
+		// CONVEX_SITE_URL is provided by Convex automatically.
+		baseURL: process.env.CONVEX_SITE_URL,
 		trustedOrigins: [
 			siteUrl,
 			nativeAppUrl,

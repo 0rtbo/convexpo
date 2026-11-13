@@ -16,7 +16,7 @@ export default function FormHeader({
 }) {
 	return (
 		<View className="gap-2">
-			<Text className="font-extrabold text-4xl text-foreground">{title}</Text>
+			<Text className="text-foreground text-4xl font-extrabold">{title}</Text>
 			<Text className="text-muted">{description}</Text>
 			{children}
 		</View>

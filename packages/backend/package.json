@@ -16,17 +16,19 @@
 		"dev:setup": "convex dev --configure --until-success"
 	},
 	"dependencies": {
+		"@better-auth/core": "catalog:",
 		"@better-auth/expo": "catalog:",
 		"@convex-dev/better-auth": "catalog:",
-		"@convex-dev/resend": "^0.2.3",
+		"@convex-dev/resend": "^0.2.10",
 		"better-auth": "catalog:",
 		"convex": "catalog:",
+		"convex-helpers": "^0.1.134",
 		"dotenv": "catalog:",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
 		"@app/config": "workspace:*",
-		"@types/node": "^24.3.0",
+		"@types/node": "^24.10.0",
 		"typescript": "catalog:"
 	}
 }

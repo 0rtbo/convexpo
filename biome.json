@@ -25,28 +25,52 @@
 			"!**/.svelte-kit",
 			"!**/wrangler.jsonc",
 			"!**/.source",
-			"!**/convex/_generated"
+			"!**/convex/_generated",
+			"!**/.agents",
+			"!**/.heroui-docs",
+			"!apps/native/ios",
+			"!apps/native/android",
+			"!**/*.md"
 		]
 	},
 	"formatter": {
 		"enabled": true,
 		"indentStyle": "tab"
 	},
-	"assist": { "actions": { "source": { "organizeImports": "on" } } },
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
+			"preset": "recommended",
 			"correctness": {
-				"useExhaustiveDependencies": "info"
+				"useExhaustiveDependencies": "info",
+				"noReactNativeRawText": {
+					"level": "error",
+					"options": {
+						"skip": [
+							"Button.Label",
+							"Card.Title",
+							"Card.Description",
+							"NativeTabs.Trigger.Label",
+							"Label",
+							"Description",
+							"FieldError",
+							"Typography",
+							"Text"
+						]
+					}
+				}
 			},
 			"nursery": {
-				"useSortedClasses": {
+				"useTailwindSortedClasses": {
 					"level": "warn",
-					"fix": "safe",
-					"options": {
-						"functions": ["clsx", "cva", "cn"]
-					}
+					"fix": "safe"
 				}
 			},
 			"style": {
@@ -72,5 +96,9 @@
 		"parser": {
 			"tailwindDirectives": true
 		}
+	},
+	"tailwind": {
+		"mergeFunctions": ["clsx", "cn"],
+		"variantFunctions": ["cva"]
 	}
 }
