@@ -19,7 +19,7 @@
 		},
 		"dev:setup": {
 			"cache": false,
-			"persistent": true
+			"interactive": true
 		}
 	}
 }

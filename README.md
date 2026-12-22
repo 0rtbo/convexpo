@@ -101,6 +101,8 @@ This starter includes multiple authentication methods using Convex + Better Auth
    ```
 
    > You do not need to copy an Expo Go URL for backend env setup.
+   >
+   > The project includes `expo-dev-client`, so Metro targets a development build by default. Press `s` in the Metro terminal to switch to Expo Go, or run `bun ios` / `bun android` in `apps/native` to create a development build.
 
 4. Configure Convex Backend
    In the **@app/backend** terminal pane, the Convex wizard will prompt:
@@ -136,6 +138,12 @@ This starter includes multiple authentication methods using Convex + Better Auth
    ```bash
    # Use the same scheme from apps/native/app.json (example: "myapp")
    npx convex env set NATIVE_APP_URL=myapp://
+   ```
+
+   To sign in from **Expo Go**, allow its `exp://` origin. Set this on your dev deployment only, never in production. Without it, sign-in in Expo Go fails with `Invalid origin`.
+
+   ```bash
+   npx convex env set TRUST_EXPO_GO=true
    ```
 
 6. **Set Frontend Environment Varibles**

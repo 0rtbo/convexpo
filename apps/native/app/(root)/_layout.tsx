@@ -4,7 +4,7 @@ import { useUser } from "@/contexts/user-context";
 import { useNavigationOptions } from "@/hooks/useNavigationOptions";
 
 export const unstable_settings = {
-	anchor: "(main)/(home)/index",
+	anchor: "(main)",
 };
 
 export default function RootLayout() {

@@ -2,7 +2,45 @@
 
 Research date: 2026-11-10. Versions come from the npm registry on that date.
 
-## Status (branch `upgrade/sdk-58`)
+## Update: 2026-12-22
+
+Second pass: newer releases, the config gaps against Better-T-Stack, and the first run of the real app.
+
+**Versions now in the repo** (these replace the November targets in the table below):
+
+| Package | Version |
+|---|---|
+| expo / expo-router | ~58.1.4 / ~58.1.1 |
+| react-native | 0.88.2 |
+| react-native-screens / worklets | ~4.31.0 / 0.13.3 |
+| better-auth, @better-auth/expo, @better-auth/core | 1.7.31 |
+| @convex-dev/better-auth | ^0.13.1 (0.13.0 returns 500s on password reset with better-auth 1.7.22+) |
+| convex / convex-helpers | ^1.52.0 / ^0.1.140 |
+| heroui-native / uniwind | ^1.1.2 / ^1.14.1 |
+| tailwind-variants / tailwind-merge | ^4.1.0 / ^3.7.3 |
+| dotenv | ^18.0.10 |
+| biome / turbo / bun | ^2.6.11 / ^2.11.17 / 1.5.0 |
+
+Added: `expo-dev-client`, `expo-system-ui`, `expo-crypto`. Removed: `@gorhom/bottom-sheet`.
+
+**Held back:** Expo SDK 59 (`next` tag only). React Native 0.89, Gesture Handler 3.5 and Reanimated 4.8 wait for the SDK that pins them. TypeScript stays on 6.0.3. `@types/node` stays on 24 to match Node.
+
+**Bugs found by running the app, now fixed:**
+- expo-router 58 rejects `anchor: "(main)/(home)/index"` in `app/(root)/_layout.tsx`. It must name a direct child, so it is now `(main)`.
+- Signed-out users skipped the landing screen and landed on Login. `app/(root)/(auth)/_layout.tsx` now sets `anchor: "landing"`.
+- Expo Go sign-in failed with 403 `Invalid origin`. Convex bundles every deployment with `NODE_ENV="production"`, so the old check never passed. Set `TRUST_EXPO_GO=true` on dev deployments instead.
+- Convex session IDs used `Math.random()`. `lib/polyfills.ts` adds `crypto.getRandomValues`.
+- Android status bar icons were invisible in light mode. `AppThemeProvider` now sets the status bar style.
+
+**Config:** `dev:setup` is `interactive` in `turbo.json`; every package has a `check-types` script (native used to be skipped); `app.json` lists the `expo-router` plugin.
+
+**HeroUI BottomSheet:** 1.1 uses `@lodev09/react-native-true-sheet`, which is not installed because it breaks the web build without extra packages. To use `BottomSheet`, install it plus its web peers (`@radix-ui/react-dialog` and others).
+
+**Verified:** type checks, `expo install --check`, expo-doctor 20/20, web export from a clean install, iOS simulator (Xcode 27.3) and Android arm64 debug builds. Screens checked with a stubbed user: landing, login modal, home and settings on iOS; home and settings on Android. Dark mode was checked on the iOS login modal and the Android home screen.
+
+**Not verified:** sign-up and sign-in against a live Convex backend, Google and Apple OAuth, and Expo Go itself.
+
+## Status in November (branch `upgrade/sdk-58`)
 
 Every version bump in the table below is applied. Verified so far:
 - `tsc --noEmit` passes for `apps/native`, `packages/backend/convex` and `packages/env`.

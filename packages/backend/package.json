@@ -13,7 +13,8 @@
 	},
 	"scripts": {
 		"dev": "convex dev",
-		"dev:setup": "convex dev --configure --until-success"
+		"dev:setup": "convex dev --configure --until-success",
+		"check-types": "tsc --noEmit -p convex"
 	},
 	"dependencies": {
 		"@better-auth/core": "catalog:",
@@ -22,7 +23,7 @@
 		"@convex-dev/resend": "^0.2.10",
 		"better-auth": "catalog:",
 		"convex": "catalog:",
-		"convex-helpers": "^0.1.134",
+		"convex-helpers": "^0.1.140",
 		"dotenv": "catalog:",
 		"zod": "catalog:"
 	},
