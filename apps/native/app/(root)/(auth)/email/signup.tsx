@@ -132,7 +132,7 @@ export default function SignUpRoute() {
 				</Button.Label>
 				{isLoading ? <Spinner size="sm" /> : null}
 			</Button>
-			<Text className="px-14 text-center text-muted text-sm">
+			<Text className="text-muted px-14 text-center text-sm">
 				by continuing you agree to our{" "}
 				<Link href="https://convex.dev" className="text-foreground underline">
 					terms of service

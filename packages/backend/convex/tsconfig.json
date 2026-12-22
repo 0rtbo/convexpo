@@ -18,7 +18,10 @@
 		"forceConsistentCasingInFileNames": true,
 		"module": "ESNext",
 		"isolatedModules": true,
-		"noEmit": true
+		"noEmit": true,
+
+		/* TypeScript 6 defaults `types` to []; Convex functions read process.env */
+		"types": ["node"]
 	},
 	"include": ["./**/*"],
 	"exclude": ["./_generated"]

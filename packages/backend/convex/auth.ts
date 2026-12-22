@@ -9,6 +9,9 @@ import authConfig from "./auth.config";
 
 const siteUrl = process.env.SITE_URL || "http://localhost:8081";
 const nativeAppUrl = process.env.NATIVE_APP_URL || "myapp://";
+// Expo Go sends an exp:// origin. Set TRUST_EXPO_GO=true on dev deployments only.
+// Don't check NODE_ENV here: Convex bundles every deployment as "production".
+const trustExpoGo = process.env.TRUST_EXPO_GO === "true";
 // const appleBundleId = process.env.APPLE_APP_BUNDLE_IDENTIFIER || "";
 // const googleClientId = process.env.GOOGLE_CLIENT_ID || "";
 // const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET || "";
@@ -17,13 +20,10 @@ export const authComponent = createClient<DataModel>(components.betterAuth);
 
 function createAuth(ctx: GenericCtx<DataModel>) {
 	return betterAuth({
-		trustedOrigins: [
-			siteUrl,
-			nativeAppUrl,
-			...(process.env.NODE_ENV === "development"
-				? ["exp://", "exp://**", "exp://192.168.*.*:*/**"]
-				: []),
-		],
+		// Required by @convex-dev/better-auth >= 0.10 when using crossDomain / Expo Web.
+		// CONVEX_SITE_URL is provided by Convex automatically.
+		baseURL: process.env.CONVEX_SITE_URL,
+		trustedOrigins: [siteUrl, nativeAppUrl, ...(trustExpoGo ? ["exp://"] : [])],
 		user: {
 			deleteUser: {
 				enabled: true,

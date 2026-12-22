@@ -6,13 +6,17 @@
 	"exports": {
 		"./native": "./src/native.ts"
 	},
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
 	"dependencies": {
-		"@t3-oss/env-core": "^0.13.1",
+		"@t3-oss/env-core": "^0.13.11",
 		"dotenv": "catalog:",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
 		"@app/config": "workspace:*",
+		"@types/node": "^24.10.0",
 		"typescript": "catalog:"
 	}
 }

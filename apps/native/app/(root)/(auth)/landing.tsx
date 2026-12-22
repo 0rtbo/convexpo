@@ -11,9 +11,9 @@ export default function Landing() {
 	const oAuthApple = useAppleAuth();
 
 	return (
-		<View className="flex-1 gap-4 px-8 pt-safe pb-safe">
+		<View className="pt-safe pb-safe flex-1 gap-4 px-8">
 			<View className="flex-1 justify-end">
-				<Text className="font-extrabold text-6xl text-foreground">
+				<Text className="text-foreground text-6xl font-extrabold">
 					Convexpo
 				</Text>
 			</View>

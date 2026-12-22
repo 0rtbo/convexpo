@@ -1,3 +1,4 @@
+import "@/lib/polyfills";
 import "@/global.css";
 import { env } from "@app/env/native";
 import { ConvexBetterAuthProvider } from "@convex-dev/better-auth/react";

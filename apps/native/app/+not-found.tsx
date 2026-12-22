@@ -6,9 +6,9 @@ export default function NotFoundScreen() {
 	return (
 		<>
 			<Stack.Screen options={{ title: "" }} />
-			<View className="flex-1 gap-4 px-8 pb-safe">
+			<View className="pb-safe flex-1 gap-4 px-8">
 				<View className="flex-1 justify-end">
-					<Text className="font-extrabold text-6xl text-foreground">404</Text>
+					<Text className="text-foreground text-6xl font-extrabold">404</Text>
 					<Text className="text-muted">This page doesn't exist.</Text>
 				</View>
 				<Link href="/" asChild>

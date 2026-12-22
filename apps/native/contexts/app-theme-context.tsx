@@ -1,3 +1,4 @@
+import { StatusBar } from "expo-status-bar";
 import type React from "react";
 import { createContext, useCallback, useContext, useMemo } from "react";
 import { Uniwind, useUniwind } from "uniwind";
@@ -56,6 +57,7 @@ export const AppThemeProvider = ({
 	// return
 	return (
 		<AppThemeContext.Provider value={value}>
+			<StatusBar style={isDark ? "light" : "dark"} />
 			{children}
 		</AppThemeContext.Provider>
 	);
